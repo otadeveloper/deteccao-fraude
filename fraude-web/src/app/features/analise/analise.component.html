@@ -1,0 +1,80 @@
+<main class="analysis-page">
+  <mat-card class="analysis-card" appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Análise de transação</mat-card-title>
+      <mat-card-subtitle>Informe os dados para análise</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Valor</mat-label>
+            <input matInput type="number" min="0" step="0.01" formControlName="amount">
+            @if (form.controls.amount.hasError('required') && form.controls.amount.touched) {
+              <mat-error>Informe o valor.</mat-error>
+            } @else if (form.controls.amount.hasError('positive') && form.controls.amount.touched) {
+              <mat-error>O valor deve ser maior que zero.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Cidade</mat-label>
+            <input matInput type="text" formControlName="city">
+            @if (form.controls.city.hasError('required') && form.controls.city.touched) {
+              <mat-error>Informe a cidade.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Hora</mat-label>
+            <input matInput type="number" min="0" max="23" step="1" formControlName="time">
+            @if (form.controls.time.hasError('required') && form.controls.time.touched) {
+              <mat-error>Informe a hora.</mat-error>
+            } @else if (
+              form.controls.time.touched &&
+              (form.controls.time.hasError('min') ||
+                form.controls.time.hasError('max') ||
+                form.controls.time.hasError('pattern'))
+            ) {
+              <mat-error>Informe uma hora inteira entre 0 e 23.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Tipo</mat-label>
+            <mat-select formControlName="type">
+              <mat-option value="PIX">PIX</mat-option>
+              <mat-option value="CARTAO">Cartão</mat-option>
+              <mat-option value="TED">TED</mat-option>
+            </mat-select>
+            @if (form.controls.type.hasError('required') && form.controls.type.touched) {
+              <mat-error>Informe o tipo.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="actions">
+          <button mat-button type="button" (click)="clearForm()">Limpar</button>
+          <button mat-flat-button type="submit">Validar dados</button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  @if (submittedData; as data) {
+    <mat-card appearance="outlined" aria-live="polite">
+      <mat-card-header>
+        <mat-card-title>Dados validados</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <dl class="submitted-data">
+          <div><dt>Valor</dt><dd>{{ data.amount }}</dd></div>
+          <div><dt>Cidade</dt><dd>{{ data.city }}</dd></div>
+          <div><dt>Hora</dt><dd>{{ data.time }}</dd></div>
+          <div><dt>Tipo</dt><dd>{{ data.type }}</dd></div>
+        </dl>
+      </mat-card-content>
+    </mat-card>
+  }
+</main>

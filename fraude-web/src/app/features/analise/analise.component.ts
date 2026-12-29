@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   AbstractControl,
   FormControl,
@@ -12,6 +12,8 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import { TransactionService } from '../../services/transaction.service';
+import { Transaction } from '../../interfaces/transaction';
 
 function positiveValueValidator(control: AbstractControl): ValidationErrors | null {
   const value = control.value;
@@ -35,6 +37,8 @@ function positiveValueValidator(control: AbstractControl): ValidationErrors | nu
   styleUrl: './analise.component.scss',
 })
 export class AnaliseComponent {
+  readonly transactionService = inject(TransactionService);
+
   readonly form = new FormGroup({
     amount: new FormControl<number | null>(null, [
       Validators.required,
@@ -56,12 +60,7 @@ export class AnaliseComponent {
     }),
   });
 
-  submittedData: {
-    amount: number | null;
-    city: string;
-    time: number | null;
-    type: string;
-  } | null = null;
+  submittedData: Transaction | null = null;
 
   onSubmit(): void {
     this.form.markAllAsTouched();
@@ -70,7 +69,26 @@ export class AnaliseComponent {
       return;
     }
 
-    this.submittedData = this.form.getRawValue();
+    const formData = this.form.getRawValue();
+    if (formData.amount === null || formData.time === null) {
+      return;
+    }
+
+    const transaction: Transaction = {
+      ...formData,
+      amount: formData.amount,
+      time: formData.time,
+    };
+    this.submittedData = transaction;
+    this.transactionService.analyzeTransaction(transaction)
+    .subscribe({
+      next: (response) => {
+        console.log('Transaction analyzed successfully:', response);
+      },
+      error: (error) => {
+        console.error('Error analyzing transaction:', error);
+      }
+    });
   }
 
   clearForm(): void {

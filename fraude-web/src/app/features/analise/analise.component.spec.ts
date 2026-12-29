@@ -1,14 +1,22 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { EMPTY } from 'rxjs';
+import { vi } from 'vitest';
 
 import { AnaliseComponent } from './analise.component';
+import { TransactionService } from '../../services/transaction.service';
 
 describe('AnaliseComponent', () => {
   let component: AnaliseComponent;
   let fixture: ComponentFixture<AnaliseComponent>;
+  const transactionService = {
+    analyzeTransaction: vi.fn(() => EMPTY),
+  };
 
   beforeEach(async () => {
+    transactionService.analyzeTransaction.mockClear();
     await TestBed.configureTestingModule({
       imports: [AnaliseComponent],
+      providers: [{ provide: TransactionService, useValue: transactionService }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AnaliseComponent);
@@ -74,6 +82,12 @@ describe('AnaliseComponent', () => {
     component.onSubmit();
 
     expect(component.submittedData).toEqual({
+      amount: 125.5,
+      city: 'São Paulo',
+      time: 14,
+      type: 'PIX',
+    });
+    expect(transactionService.analyzeTransaction).toHaveBeenCalledWith({
       amount: 125.5,
       city: 'São Paulo',
       time: 14,

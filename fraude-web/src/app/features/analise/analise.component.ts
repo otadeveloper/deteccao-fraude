@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {
   AbstractControl,
   FormControl,
@@ -14,6 +14,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { TransactionService } from '../../services/transaction.service';
 import { Transaction } from '../../interfaces/transaction';
+import { AnalysisResult } from '../../interfaces/analysisResult';
 
 function positiveValueValidator(control: AbstractControl): ValidationErrors | null {
   const value = control.value;
@@ -37,6 +38,7 @@ function positiveValueValidator(control: AbstractControl): ValidationErrors | nu
   styleUrl: './analise.component.scss',
 })
 export class AnaliseComponent {
+  readonly result = signal<AnalysisResult | null>(null);
   readonly transactionService = inject(TransactionService);
 
   readonly form = new FormGroup({
@@ -84,6 +86,7 @@ export class AnaliseComponent {
     .subscribe({
       next: (response) => {
         console.log('Transaction analyzed successfully:', response);
+        this.result.set(response);
       },
       error: (error) => {
         console.error('Error analyzing transaction:', error);
@@ -94,5 +97,6 @@ export class AnaliseComponent {
   clearForm(): void {
     this.form.reset();
     this.submittedData = null;
+    this.result.set(null);
   }
 }

@@ -1,5 +1,7 @@
 package com.renato.fraude_api;
 
-public record AnalysisResult(boolean suspicious, String reason) {
+import java.util.List;
+
+public record AnalysisResult(boolean suspicious, int score, List<String> reasons) {
 
 }

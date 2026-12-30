@@ -80,8 +80,12 @@
   @if (result(); as r) {
     <mat-card appearance="outlined" aria-live="polite">
       <mat-card-content>
-        <strong>{{ r.suspicious ? 'Transação suspeita' : 'Transação normal' }}</strong>
-        <p>{{ r.reason }}</p>
+        <p>Score: {{ r.score }}</p>
+        <ul>
+          @for (reason of r.reasons; track reason) {
+            <li>{{ reason }}</li>
+          }
+        </ul>
       </mat-card-content>
     </mat-card>
   }

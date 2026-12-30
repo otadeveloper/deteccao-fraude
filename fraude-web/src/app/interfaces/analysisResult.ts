@@ -1,4 +1,5 @@
 export interface AnalysisResult {
     suspicious: boolean;
-    reason: string;
+    score: number;
+    reasons: string[];
 }

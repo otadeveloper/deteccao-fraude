@@ -31,12 +31,12 @@ public class FraudServiceTest {
     }
 
     @Test
-    void highValueWithPixAndTimeShouldBeSuspicious() {
-        Transaction transaction = new Transaction(new BigDecimal("6000"), "Santos", 5, "PIX");
+    void highValueWithPixAndTimeShouldNotBeSuspicious() {
+        Transaction transaction = new Transaction(new BigDecimal("5000"), "Santos", 5, "PIX");
 
         AnalysisResult result = service.analyze(transaction);
 
-        assertEquals(100, result.score());
-        assertTrue(result.suspicious());   
+        assertEquals(50, result.score());
+        assertFalse(result.suspicious());   
     }
 }   

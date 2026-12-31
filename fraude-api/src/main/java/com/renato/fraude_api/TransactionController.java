@@ -11,13 +11,16 @@ import jakarta.validation.Valid;
 @RestController
 public class TransactionController {
     private final FraudService fraudService;
+    private final TransactionAnalysisRepository repository;
 
-    public TransactionController(FraudService fraudService) {
+    public TransactionController(FraudService fraudService, TransactionAnalysisRepository repository) {
         this.fraudService = fraudService;
+        this.repository = repository;
     }
 
     @PostMapping("/transaction")
     public AnalysisResult receive(@Valid @RequestBody Transaction transaction) {
+        repository.save(new TransactionAnalysis(transaction, fraudService.analyze(transaction)));
         return fraudService.analyze(transaction);
     }
 }

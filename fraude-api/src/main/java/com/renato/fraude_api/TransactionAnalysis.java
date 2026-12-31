@@ -15,4 +15,18 @@ public class TransactionAnalysis {
     private String type;
     private Integer score;
     private Boolean suspicious;
+
+    public TransactionAnalysis() {
+    }
+
+    public TransactionAnalysis(Transaction t, AnalysisResult r) {
+        this.amount = t.amount();
+        this.city = t.city();
+        this.time = t.time();
+        this.type = t.type();
+        this.score = r.score();
+        this.suspicious = r.suspicious();
+    }
+
+
 }

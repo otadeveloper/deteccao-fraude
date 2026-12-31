@@ -32,5 +32,25 @@ public class TransactionAnalysis {
         this.suspicious = r.suspicious();
     }
 
-
+    public Long getId() {
+        return id;
+    }
+    public BigDecimal getAmount() {
+        return amount;
+    }
+    public String getCity() {
+        return city;
+    }
+    public Integer getTime() {
+        return time;
+    }
+    public String getType() {
+        return type;
+    }
+    public Integer getScore() {
+        return score;
+    }
+    public Boolean isSuspicious() {
+        return suspicious;
+    }
 }

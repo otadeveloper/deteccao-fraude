@@ -10,7 +10,10 @@ import com.renato.fraude_api.model.TransactionAnalysis;
 import com.renato.fraude_api.repository.TransactionAnalysisRepository;
 import com.renato.fraude_api.service.FraudService;
 
+import java.util.List;
+
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
 
 import jakarta.validation.Valid;
 
@@ -19,6 +22,10 @@ import jakarta.validation.Valid;
 public class TransactionController {
     private final FraudService fraudService;
     private final TransactionAnalysisRepository repository;
+
+    public TransactionAnalysisRepository getRepository() {
+        return repository;
+    }
 
     public TransactionController(FraudService fraudService, TransactionAnalysisRepository repository) {
         this.fraudService = fraudService;
@@ -29,5 +36,10 @@ public class TransactionController {
     public AnalysisResult receive(@Valid @RequestBody Transaction transaction) {
         repository.save(new TransactionAnalysis(transaction, fraudService.analyze(transaction)));
         return fraudService.analyze(transaction);
+    }
+
+    @GetMapping("/transaction")
+    public List<TransactionAnalysis> ListTransactions() {
+        return repository.findAll();
     }
 }

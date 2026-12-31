@@ -1,10 +1,13 @@
-package com.renato.fraude_api;
+package com.renato.fraude_api.service;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+
+import com.renato.fraude_api.dto.AnalysisResult;
+import com.renato.fraude_api.dto.Transaction;
 
 @Service
 public class FraudService {

@@ -1,4 +1,4 @@
-package com.renato.fraude_api;
+package com.renato.fraude_api.exception;
 
 import java.util.HashMap;
 import java.util.Map;

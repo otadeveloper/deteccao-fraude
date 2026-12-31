@@ -1,4 +1,4 @@
-package com.renato.fraude_api;
+package com.renato.fraude_api.dto;
 
 import java.util.List;
 

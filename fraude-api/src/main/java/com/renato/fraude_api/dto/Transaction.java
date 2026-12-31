@@ -1,4 +1,4 @@
-package com.renato.fraude_api;
+package com.renato.fraude_api.dto;
 import java.math.BigDecimal;
 import jakarta.validation.constraints.*;
 

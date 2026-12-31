@@ -7,6 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 
+import com.renato.fraude_api.dto.AnalysisResult;
+import com.renato.fraude_api.dto.Transaction;
+import com.renato.fraude_api.service.FraudService;
+
 public class FraudServiceTest {
     private final FraudService service = new FraudService();
 

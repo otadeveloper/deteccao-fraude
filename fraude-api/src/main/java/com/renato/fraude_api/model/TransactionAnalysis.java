@@ -1,6 +1,10 @@
-package com.renato.fraude_api;
+package com.renato.fraude_api.model;
 
 import java.math.BigDecimal;
+
+import com.renato.fraude_api.dto.AnalysisResult;
+import com.renato.fraude_api.dto.Transaction;
+
 import jakarta.persistence.*;
 
 @Entity
